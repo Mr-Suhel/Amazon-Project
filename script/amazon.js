@@ -44,7 +44,7 @@ products.forEach((param) => {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary js-Add-to-Cart  ">
+          <button class="add-to-cart-button button-primary js-Add-to-Cart " data-product-id ="${param.id}">
             Add to Cart
           </button>
         </div>`;
@@ -56,6 +56,26 @@ document.querySelector('.products-grid-js').innerHTML = html;
 document.querySelectorAll('.js-Add-to-Cart')
 .forEach((button) => {
   button.addEventListener('click', () => {
-    console.log("Added product");
-  });
+  const productId = button.dataset.productId;
+ 
+    let machingItem;
+    cart.forEach((item)=>{
+      if(productId === item.productId){
+    machingItem = item;
+      }
+    });
+//  حایتمەکە لەناو ماچینگ ئایتم خەزن بوە لۆیە لێرە  ئاوا دەنوسینmachingItem.quantity +=1;
+    if(machingItem){
+      machingItem.quantity +=1;
+    }else{
+      cart.push({
+      productId:productId,
+      quantity:1
+    });
+    }
+
+
+    
+console.log(cart);
+});
 });
