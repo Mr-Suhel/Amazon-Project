@@ -74,8 +74,12 @@ document.querySelectorAll('.js-Add-to-Cart')
     });
     }
 
-
-    
-console.log(cart);
+// create loop through Array for each quantity
+let cartQuantity = 0 ;
+    cart.forEach((item)=>{
+   cartQuantity += item.quantity;
+    })
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity
+  
 });
 });
