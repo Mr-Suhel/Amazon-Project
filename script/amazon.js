@@ -1,24 +1,6 @@
-const Products = [{
-    image:'images/products/athletic-cotton-socks-6-pairs.jpg',
-    name:'Black and Gray Athletic Cotton Socks - 6 Pairs',
-    rating:{
-        star:4.5,
-        count:87
-    },
-    price:1090
-},{
-    image:'images/products/intermediate-composite-basketball.jpg',
-    name:'Intermediate Size Basketball',
-    rating:{
-        star:4,
-        count:127
-    },
-    price:2095
-}]
-
 let html = '';
-Products.forEach((param)=>{
-     html = html + `<div class="product-container">
+products.forEach((param) => {
+  html = html + `<div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
               src="${param.image}">
@@ -30,14 +12,14 @@ Products.forEach((param)=>{
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${param.rating.star *10}.png">
+              src="images/ratings/rating-${param.rating.stars *10}.png">
             <div class="product-rating-count link-primary">
              ${param.rating.count}
             </div>
           </div>
 
           <div class="product-price">
-            $${param.price /100}
+            $${(param.priceCents /100).toFixed(2)}
           </div>
 
           <div class="product-quantity-container">
@@ -62,7 +44,7 @@ Products.forEach((param)=>{
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary js-Add-to-Cart  ">
             Add to Cart
           </button>
         </div>`;
@@ -70,3 +52,10 @@ Products.forEach((param)=>{
 });
 
 document.querySelector('.products-grid-js').innerHTML = html;
+
+document.querySelectorAll('.js-Add-to-Cart')
+.forEach((button) => {
+  button.addEventListener('click', () => {
+    console.log("Added product");
+  });
+});
