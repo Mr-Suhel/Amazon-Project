@@ -1,3 +1,5 @@
+import {cart as myCart} from '../data/cart.js';
+
 let html = '';
 products.forEach((param) => {
   html = html + `<div class="product-container">
@@ -64,7 +66,7 @@ document.querySelectorAll('.js-Add-to-Cart')
     machingItem = item;
       }
     });
-//  حایتمەکە لەناو ماچینگ ئایتم خەزن بوە لۆیە لێرە  ئاوا دەنوسینmachingItem.quantity +=1;
+//  ئایتمەکە لەناو ماچینگ ئایتم خەزن بوە لۆیە لێرە  ئاوا دەنوسینmachingItem.quantity +=1;
     if(machingItem){
       machingItem.quantity +=1;
     }else{
