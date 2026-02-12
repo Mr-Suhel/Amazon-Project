@@ -1,4 +1,4 @@
-import {cart} from '../data/cart.js';
+import {cart,addToCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 
 
@@ -56,35 +56,31 @@ products.forEach((param) => {
 
 });
 
-document.querySelector('.products-grid-js').innerHTML = html;
 
-document.querySelectorAll('.js-Add-to-Cart')
-.forEach((button) => {
-  button.addEventListener('click', () => {
-  const productId = button.dataset.productId;
+
  
-    let machingItem;
-    cart.forEach((item)=>{
-      if(productId === item.productId){
-    machingItem = item;
-      }
-    });
-//  ئایتمەکە لەناو ماچینگ ئایتم خەزن بوە لۆیە لێرە  ئاوا دەنوسینmachingItem.quantity +=1;
-    if(machingItem){
-      machingItem.quantity +=1;
-    }else{
-      cart.push({
-      productId:productId,
-      quantity:1
-    });
-    }
 
+ function cartQuantity(){
 // create loop through Array for each quantity
 let cartQuantity = 0 ;
     cart.forEach((item)=>{
    cartQuantity += item.quantity;
     })
     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity
-  
+ }
+
+
+// Sent to product.js
+document.querySelector('.products-grid-js').innerHTML = html;
+
+// Add To Button
+document.querySelectorAll('.js-Add-to-Cart')
+.forEach((button) => {
+  button.addEventListener('click', () => {
+  const productId = button.dataset.productId;
+ 
+ addToCart(productId);
+ cartQuantity();
+    
 });
 });
