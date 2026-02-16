@@ -1,10 +1,7 @@
 // This file is only for the Checkout Page. It is responsible for what the user sees when they want to pay
-import {
-    cart
-} from "../data/cart.js";
-import {
-    products
-} from "../data/products.js";
+import {cart} from "../data/cart.js";
+import {products} from "../data/products.js";
+import { formatCurrency } from "./utils/money.js";
 
 // لەم کۆدەی خوارەوە ئایدیەکە وەردەگری لە کارت وە هەموو ئیمەیجەکان و شتەکان دێتە ئێرە لەڕیگەی ئایدیەکەوە چونکە ئایدیەکە ئۆتۆماتیکی دەچێتە سەر ئایتمەکەی خۆی و  هەرچی لەناو ئەو ئایتمە هەیە لەڕێگەی ئایدیەکەوە وەریدەگرێت
 // لەوانەیە پرسیار بکەی بڵێی بۆچی ئایدیەکە لە فایلی پرۆدەکت جەیئێس وەرناگرین ؟ وەلام چونکە ئێمە نامانەوێ ئایدی هەموو سەد ئایتمەکە وەربگری بەڵکو تەنها ئایدی ئەو ئایتمە وەربگرێت کە کە کابرا کلیکی لەسەر کردیە بۆیە ئێمە ئایدی فایلی کارت وەردەگرین 
@@ -34,7 +31,7 @@ products.forEach((product)=>{
                  ${matchingProduct.name}
                 </div>
                 <div class="product-price">
-                  $${matchingProduct.priceCents /100}
+                  $${ formatCurrency(matchingProduct.priceCents)}
                 </div>
                 <div class="product-quantity">
                   <span>
