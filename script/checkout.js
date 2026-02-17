@@ -17,7 +17,7 @@ products.forEach((product)=>{
     }
 })
 
-  cartSummaryHTML += `<div class="cart-item-container">
+  cartSummaryHTML += `<div class="cart-item-container js-cart-item-cantainer-${productId}">
             <div class="delivery-date">
               Delivery date: Wednesday, June 15
             </div>
@@ -102,8 +102,10 @@ document.querySelectorAll('.js-delete-link')
     const productId = link.dataset.productId;
      removeFromCart(productId);
     
-   });
+   let container = document.querySelector(`.js-cart-item-cantainer-${productId}`);
 
+   container.remove();
+   });
 
   });
 
