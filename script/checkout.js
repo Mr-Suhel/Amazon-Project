@@ -1,7 +1,14 @@
 // This file is only for the Checkout Page. It is responsible for what the user sees when they want to pay
-import {cart,removeFromCart} from "../data/cart.js";
-import {products} from "../data/products.js";
-import { formatCurrency } from "./utils/money.js";
+import {
+  cart,
+  removeFromCart
+} from "../data/cart.js";
+import {
+  products
+} from "../data/products.js";
+import {
+  formatCurrency
+} from "./utils/money.js";
 
 // لەم کۆدەی خوارەوە ئایدیەکە وەردەگری لە کارت وە هەموو ئیمەیجەکان و شتەکان دێتە ئێرە لەڕیگەی ئایدیەکەوە چونکە ئایدیەکە ئۆتۆماتیکی دەچێتە سەر ئایتمەکەی خۆی و  هەرچی لەناو ئەو ئایتمە هەیە لەڕێگەی ئایدیەکەوە وەریدەگرێت
 // لەوانەیە پرسیار بکەی بڵێی بۆچی ئایدیەکە لە فایلی پرۆدەکت جەیئێس وەرناگرین ؟ وەلام چونکە ئێمە نامانەوێ ئایدی هەموو سەد ئایتمەکە وەربگری بەڵکو تەنها ئایدی ئەو ئایتمە وەربگرێت کە کە کابرا کلیکی لەسەر کردیە بۆیە ئێمە ئایدی فایلی کارت وەردەگرین 
@@ -10,14 +17,14 @@ let cartSummaryHTML = '';
 cart.forEach((cartItem) => {
   const productId = cartItem.productId;
   // بۆ خەزنکردنی ناو و رسمەکان  و شتەکان بۆ ناو ماچینگ ئایتم لەڕێگەی ئایتمەکە 
-let matchingProduct ;
-products.forEach((product)=>{
-    if(product.id === productId){
-      matchingProduct =product ;
+  let matchingProduct;
+  products.forEach((product) => {
+    if (product.id === productId) {
+      matchingProduct = product;
     }
-})
+  })
 
-  cartSummaryHTML += `<div class="cart-item-container js-cart-item-cantainer-${productId}">
+  cartSummaryHTML += `<div class="cart-item-container js-cart-item-cantainer-${matchingProduct.id}">
             <div class="delivery-date">
               Delivery date: Wednesday, June 15
             </div>
@@ -95,18 +102,17 @@ products.forEach((product)=>{
 });
 
 document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
- 
+
 document.querySelectorAll('.js-delete-link')
-.forEach((link) =>{
-   link.addEventListener('click',()=>{
-    const productId = link.dataset.productId;
-     removeFromCart(productId);
+  .forEach((link) => {
+    link.addEventListener('click', () => {
+      const productId = link.dataset.productId;
+      removeFromCart(productId);
+
+      let container = document.querySelector(`.js-cart-item-cantainer-${productId}`);
+
+      container.remove();
+    });
     
-   let container = document.querySelector(`.js-cart-item-cantainer-${productId}`);
-
-   container.remove();
-   });
-
   });
-
   

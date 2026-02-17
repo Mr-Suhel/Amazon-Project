@@ -85,3 +85,6 @@ document.querySelectorAll('.js-Add-to-Cart')
     
 });
 });
+
+
+console.log(cart)
