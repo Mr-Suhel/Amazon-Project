@@ -1,17 +1,21 @@
 // This file is only for the Checkout Page. It is responsible for what the user sees when they want to pay
-import {
-  cart,
-  removeFromCart
-} from "../data/cart.js";
-import {
-  products
-} from "../data/products.js";
-import {
-  formatCurrency
-} from "./utils/money.js";
-
+import {cart,removeFromCart} from "../data/cart.js";
+import {products} from "../data/products.js";
+import {formatCurrency} from "./utils/money.js";
+import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
+import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
+hello();
 // لەم کۆدەی خوارەوە ئایدیەکە وەردەگری لە کارت وە هەموو ئیمەیجەکان و شتەکان دێتە ئێرە لەڕیگەی ئایدیەکەوە چونکە ئایدیەکە ئۆتۆماتیکی دەچێتە سەر ئایتمەکەی خۆی و  هەرچی لەناو ئەو ئایتمە هەیە لەڕێگەی ئایدیەکەوە وەریدەگرێت
 // لەوانەیە پرسیار بکەی بڵێی بۆچی ئایدیەکە لە فایلی پرۆدەکت جەیئێس وەرناگرین ؟ وەلام چونکە ئێمە نامانەوێ ئایدی هەموو سەد ئایتمەکە وەربگری بەڵکو تەنها ئایدی ئەو ئایتمە وەربگرێت کە کە کابرا کلیکی لەسەر کردیە بۆیە ئێمە ئایدی فایلی کارت وەردەگرین 
+
+
+const today = dayjs();
+  const deleveryDate = today.add(7,'days');
+ console.log(deleveryDate.format('dddd ,  MMMM D'));
+
+
+
+
 
 let cartSummaryHTML = '';
 cart.forEach((cartItem) => {
