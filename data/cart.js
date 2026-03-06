@@ -69,7 +69,7 @@ if(productId === cartItem.productId){
   });
  matchingItem.deliveryOptionId = deliveryOptionId;
 
- saveToStorage();
+ saveToCart();
 }
   
   
