@@ -5,13 +5,7 @@ import {formatCurrency} from "../utils/money.js";
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {deliveryOptions,getDeliveryOption} from '../../data/deliveryOptions.js';
-hello();
-
-
-const today = dayjs();
-  const deleveryDate = today.add(7,'days');
- console.log(deleveryDate.format('dddd ,  MMMM D'));
-
+import {renderPaymentSummary} from './paymentSummary.js';
 
 
  export function renderorderSummary(){
@@ -120,16 +114,19 @@ const today = dayjs();
 
     document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
 
+    // delete button
     document.querySelectorAll('.js-delete-link')
       .forEach((link) => {
         link.addEventListener('click', () => {
           const productId = link.dataset.productId;
           removeFromCart(productId);
-         
-
+          
           let container = document.querySelector(`.js-cart-item-cantainer-${productId}`);
 
           container.remove();
+
+          renderPaymentSummary();
+
         });
         
       });
@@ -141,6 +138,7 @@ const today = dayjs();
     const {productId,deliveryOptionId} = element.dataset;
       updateDeliveryOption(productId, deliveryOptionId);
       renderorderSummary();
+      renderPaymentSummary();
     });
     });
 }
