@@ -75,7 +75,8 @@
  };
  return cart;
 };
-const cart = Cart('cart-oop');
+// ئێستاکە ئەم دوانەی خوارەوە ئۆبجێکتن، بە ئۆبجێکت بانگ دەکرێن نەوەک ڤاریەبڵ
+const cart = Cart('cart-oop'); 
 const cartBusiness = Cart('cart-business');
 
 
