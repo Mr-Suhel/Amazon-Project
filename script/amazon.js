@@ -1,6 +1,6 @@
 import {cart,addToCart} from '../data/cart.js';
 import {products} from '../data/products.js';
-import { formatCurrency } from './utils/money.js';
+
 
 
 
@@ -18,14 +18,14 @@ products.forEach((param) => {
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${param.rating.stars *10}.png">
+              src="${param.getStarUrl()}">
             <div class="product-rating-count link-primary">
              ${param.rating.count}
             </div>
           </div>
 
           <div class="product-price">
-            $${formatCurrency(param.priceCents)}
+            ${param.getPrice()}
           </div>
 
           <div class="product-quantity-container">

@@ -1,17 +1,48 @@
+import { formatCurrency } from '../script/utils/money.js';
 
- export function getProduct(productId){
+export function getProduct(productId) {
   let matchingProduct;
-      products.forEach((product) => {
-        if (product.id === productId) {
-          matchingProduct = product;
-        }
-      });
-      return matchingProduct;
- }
- 
- export const products = [
+  products.forEach((product) => {
+    if (product.id === productId) {
+      matchingProduct = product;
+    }
+  });
+  return matchingProduct;
+}
+
+
+class Product {
+  id;
+  image;
+  name;
+  rating;
+  priceCents;
+
+  constructor(productDetails){
+    this.id = productDetails.id;
+    this.image = productDetails.image;
+    this.name = productDetails.name;
+    this.rating = productDetails.rating;
+    this.priceCents = productDetails.priceCents;
+  };
+
+  getStarUrl(){
+   return ` images/ratings/rating-${this.rating.stars *10}.png`
+  }
+  getPrice(){
+  return `$${formatCurrency(this.priceCents)}`;
+}
+
+
+}
+
+
+
+
+
+export const products = [ 
   {
-    id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+   id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     image: "images/products/athletic-cotton-socks-6-pairs.jpg",
     name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
     rating: {
@@ -668,4 +699,8 @@
       "mens"
     ]
   }
-];
+].map((productDetails)=>{
+ return new Product(productDetails);  
+});
+console.log(products);
+//ئێمە لەڕێگەی ئەو ریتێرنەوە دەتوانیت داتا نێردراوەکان بنێرینەوە ناو ئەرەی لیستەکە.
