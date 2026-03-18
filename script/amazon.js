@@ -42,8 +42,8 @@ products.forEach((param) => {
               <option value="10">10</option>
             </select>
           </div>
-
-          
+          ${param. extraInfoHTML()} 
+        
           <div class="product-spacer"></div>
 
           <div class="added-to-cart">
@@ -88,4 +88,3 @@ document.querySelectorAll('.js-Add-to-Cart')
 });
 
 
-console.log(cart)
